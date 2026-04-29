@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Projeto academico com JavaScript ES6+ consumindo a API publica Rick and Morty.">
+  <title>Rick and Morty Explorer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div>
+        <p class="eyebrow">Unidade 3 - JavaScript ES6+</p>
+        <h1>Rick and Morty Explorer</h1>
+        <p class="header-description">
+          Consulte personagens, filtre resultados e veja detalhes consumindo dados de uma API publica.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="Filtros de personagens">
+      <form class="search-form" id="search-form">
+        <label for="search-input">Buscar personagem</label>
+        <div class="search-row">
+          <input id="search-input" type="search" placeholder="Ex: Rick, Morty, Summer" autocomplete="off">
+          <button type="submit">Buscar</button>
+        </div>
+      </form>
+
+      <div class="filter-group">
+        <p>Status</p>
+        <div class="status-buttons" id="status-buttons" aria-label="Filtrar por status">
+          <button class="active" type="button" data-status="">Todos</button>
+          <button type="button" data-status="alive">Vivos</button>
+          <button type="button" data-status="dead">Mortos</button>
+          <button type="button" data-status="unknown">Desconhecidos</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="feedback" aria-live="polite">
+      <p id="message">Carregando personagens...</p>
+    </section>
+
+    <section class="characters-grid" id="characters-grid" aria-label="Lista de personagens"></section>
+
+    <section class="pagination" aria-label="Paginacao">
+      <button id="prev-page" type="button">Anterior</button>
+      <span id="page-info">Pagina 1</span>
+      <button id="next-page" type="button">Proxima</button>
+    </section>
+  </main>
+
+  <dialog class="character-modal" id="character-modal">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Fechar detalhes">x</button>
+    <div id="modal-content"></div>
+  </dialog>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>Projeto academico ficticio usando HTML, CSS, JavaScript, DOM, eventos, fetch e async/await.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
